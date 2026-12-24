@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>popcut · 照片踩点成片</title>
+  <meta name="description" content="拖进照片和一首歌，自动踩着鼓点剪成竖屏短片。全程在浏览器里完成，素材不上传。">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='7' y='2' width='18' height='28' rx='3' fill='%2315171c'/%3E%3Crect x='10' y='15' width='8' height='10' rx='1' fill='%23ff5478'/%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="top">
+    <h1 class="mark">popcut</h1>
+    <p class="promise">素材只在你的浏览器里处理，不会上传</p>
+    <button type="button" class="quiet" id="demo">载入示例</button>
+  </header>
+
+  <main class="desk">
+    <section class="panel shelf" aria-labelledby="h-media">
+      <div class="head">
+        <h2 id="h-media">照片和视频</h2>
+        <span class="count" id="media-count"></span>
+      </div>
+      <ol class="thumbs" id="thumbs"></ol>
+      <div class="tools" id="media-tools" hidden>
+        <button type="button" id="move-back">前移</button>
+        <button type="button" id="move-on">后移</button>
+        <button type="button" id="remove">删除</button>
+      </div>
+      <div class="row">
+        <label class="button">添加素材<input type="file" id="pick-media" accept="image/*,video/*" multiple></label>
+        <button type="button" class="quiet" id="shuffle" hidden>打乱顺序</button>
+      </div>
+    </section>
+
+    <section class="stage" aria-label="预览">
+      <div class="screen">
+        <canvas id="preview" width="540" height="960" role="img" aria-label="成片预览"></canvas>
+        <div class="empty" id="empty">
+          <p class="empty-title">拖进照片和一首歌</p>
+          <p>大约 10 张就够。也可以先看看示例。</p>
+          <button type="button" class="primary" id="demo-2">载入示例</button>
+        </div>
+      </div>
+      <div class="transport">
+        <button type="button" class="play" id="play" aria-label="播放" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.2v13.6L19 12z"/><path class="i-pause" d="M7 5h3.6v14H7zm6.4 0H17v14h-3.6z"/></svg>
+        </button>
+        <input type="range" id="seek" min="0" max="1" step="0.001" value="0" aria-label="播放位置" disabled>
+        <output id="clock">0.0 / 0.0 秒</output>
+      </div>
+    </section>
+
+    <section class="panel recipe" aria-label="样式和导出">
+      <div class="options">
+      <h2 id="h-template">模板</h2>
+      <div class="templates" id="templates" role="radiogroup" aria-labelledby="h-template"></div>
+
+      <h2 id="h-speed">切换速度</h2>
+      <div class="segments" role="radiogroup" aria-labelledby="h-speed">
+        <label><input type="radio" name="speed" value="0.5"><span>慢</span></label>
+        <label><input type="radio" name="speed" value="1" checked><span>标准</span></label>
+        <label><input type="radio" name="speed" value="2"><span>快</span></label>
+      </div>
+
+      <h2><label for="text">画面文字</label></h2>
+      <textarea id="text" rows="3" maxlength="120" placeholder="留空就不显示"></textarea>
+      </div>
+
+      <div class="export">
+        <label class="check"><input type="checkbox" id="silent"><span>导出无声版<small>发布时再在 ins 里配原声</small></span></label>
+        <button type="button" class="primary wide" id="export" disabled>导出视频</button>
+        <div class="progress" id="progress" hidden>
+          <progress id="bar" max="1" value="0" aria-label="导出进度"></progress>
+          <span id="percent">0%</span>
+          <button type="button" class="quiet" id="cancel">取消</button>
+        </div>
+        <p class="result" id="result" role="status"></p>
+      </div>
+    </section>
+
+    <section class="panel song" aria-labelledby="h-song">
+      <div class="head">
+        <h2 id="h-song">音乐</h2>
+        <span class="song-name" id="song-name">还没选歌，先按 120 BPM 切换</span>
+        <label class="bpm" id="bpm-wrap" hidden>BPM <input type="number" id="bpm" min="40" max="240" step="0.1"></label>
+        <button type="button" class="quiet" id="auto-start" hidden>自动选段</button>
+        <label class="button">选一首歌<input type="file" id="pick-song" accept="audio/*"></label>
+      </div>
+      <canvas id="strip" class="strip" tabindex="0" role="slider" aria-label="从歌的哪里开始" hidden></canvas>
+      <p class="hint" id="song-hint" hidden></p>
+    </section>
+  </main>
+
+  <div class="dropveil" aria-hidden="true"><p>松手就放进来</p></div>
+  <div class="toasts" id="toasts" role="alert"></div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
