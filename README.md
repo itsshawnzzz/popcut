@@ -4,11 +4,14 @@
 
 *Beat-synced vertical reels from your photos, made entirely in the browser. No upload, no install.*
 
+**[在线使用](https://itsshawnzzz.github.io/popcut/)** · **[下载单文件版](https://github.com/itsshawnzzz/popcut/releases/latest/download/popcut.html)**
+
 ![popcut 界面](docs/screenshot.png)
 
 ## 怎么用
 
-- **单文件版**：下载 `popcut.html`，用 Chrome 或 Edge 双击打开，断网也能用。
+- **在线版**：用 Chrome 或 Edge 打开 <https://itsshawnzzz.github.io/popcut/>。
+- **单文件版**：下载 [`popcut.html`](https://github.com/itsshawnzzz/popcut/releases/latest/download/popcut.html)，用 Chrome 或 Edge 双击打开，断网也能用。
 - **自己运行**：需要 Node 22 以上。
 
 ```sh
