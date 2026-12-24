@@ -1,0 +1,36 @@
+{
+  "id": "pop",
+  "name": "弹出放大",
+  "description": "小图弹出，踩着拍子放大到全屏",
+  "beatsPerShot": 2,
+  "tailBeats": 0,
+  "keep": 1,
+  "startSettled": true,
+  "background": "#0c0d10",
+  "card": { "border": 0, "borderBottom": 0, "borderColor": "#ffffff", "shadow": 0.3 },
+  "slots": [
+    { "x": 0.41, "y": 0.5, "rotate": 0 },
+    { "x": 0.33, "y": 0.68, "rotate": 0 },
+    { "x": 0.7, "y": 0.46, "rotate": 0 },
+    { "x": 0.52, "y": 0.63, "rotate": 0 },
+    { "x": 0.3, "y": 0.34, "rotate": 0 }
+  ],
+  "keyframes": [
+    { "at": 0, "w": 0, "h": 0, "x": "slot", "y": "slot" },
+    { "at": 0.3, "w": 0.3, "h": 0.25, "x": "slot", "y": "slot", "ease": "back" },
+    { "at": 0.6, "w": 0.32, "h": 0.265, "x": "slot", "y": "slot", "ease": "linear" },
+    { "at": 1, "w": 1, "h": 1, "x": 0.5, "y": 0.5, "ease": "inOut" }
+  ],
+  "drift": 0.02,
+  "text": {
+    "font": "\"Special Elite\", \"Courier New\", \"Songti SC\", SimSun, serif",
+    "weight": 400,
+    "size": 0.062,
+    "lineHeight": 1.05,
+    "color": "#ffffff",
+    "x": 0.5,
+    "y": 0.5,
+    "uppercase": false,
+    "shadow": 0.45
+  }
+}

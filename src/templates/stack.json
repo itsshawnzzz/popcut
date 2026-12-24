@@ -1,0 +1,36 @@
+{
+  "id": "stack",
+  "name": "拍立得",
+  "description": "一拍落一张，慢慢叠满桌面",
+  "beatsPerShot": 1,
+  "tailBeats": 2,
+  "keep": 7,
+  "startSettled": false,
+  "background": "#d9dcd6",
+  "card": { "border": 0.045, "borderBottom": 0.17, "borderColor": "#fdfdfb", "shadow": 0.35 },
+  "slots": [
+    { "x": 0.47, "y": 0.45, "rotate": -5 },
+    { "x": 0.55, "y": 0.5, "rotate": 4 },
+    { "x": 0.44, "y": 0.54, "rotate": -9 },
+    { "x": 0.56, "y": 0.43, "rotate": 8 },
+    { "x": 0.5, "y": 0.49, "rotate": -2 },
+    { "x": 0.45, "y": 0.42, "rotate": 6 },
+    { "x": 0.54, "y": 0.55, "rotate": -6 }
+  ],
+  "keyframes": [
+    { "at": 0, "w": 1.02, "h": 0.7, "x": "slot", "y": "slot", "rotate": 0, "opacity": 0 },
+    { "at": 0.28, "w": 0.72, "h": 0.494, "x": "slot", "y": "slot", "rotate": "slot", "opacity": 1, "ease": "out" }
+  ],
+  "drift": 0,
+  "text": {
+    "font": "Caveat, \"Kaiti SC\", KaiTi, cursive",
+    "weight": 400,
+    "size": 0.115,
+    "lineHeight": 0.95,
+    "color": "#23262b",
+    "x": 0.5,
+    "y": 0.86,
+    "uppercase": false,
+    "shadow": 0
+  }
+}

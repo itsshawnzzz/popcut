@@ -1,0 +1,29 @@
+{
+  "id": "flash",
+  "name": "快切闪白",
+  "description": "每拍硬切一张，画面顶一下再回弹",
+  "beatsPerShot": 1,
+  "tailBeats": 1,
+  "keep": 0,
+  "startSettled": false,
+  "background": "#000000",
+  "card": { "border": 0, "borderBottom": 0, "borderColor": "#ffffff", "shadow": 0 },
+  "slots": [{ "x": 0.5, "y": 0.5, "rotate": 0 }],
+  "keyframes": [
+    { "at": 0, "w": 1.16, "h": 1.16, "x": 0.5, "y": 0.5 },
+    { "at": 0.55, "w": 1, "h": 1, "x": 0.5, "y": 0.5, "ease": "out" }
+  ],
+  "drift": 0.03,
+  "flash": { "color": "#ffffff", "opacity": 0.55, "beats": 0.3 },
+  "text": {
+    "font": "Anton, Impact, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "weight": 400,
+    "size": 0.17,
+    "lineHeight": 1.08,
+    "color": "#ffffff",
+    "x": 0.5,
+    "y": 0.5,
+    "uppercase": true,
+    "shadow": 0.25
+  }
+}
